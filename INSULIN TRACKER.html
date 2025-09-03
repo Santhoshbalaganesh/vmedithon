@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Insulin Tracker - Enhanced UI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a7cff;
+            --primary-light: #e0e9ff;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --background: #f0f7ff;
+            --card-bg: #ffffff;
+            --text: #212529;
+            --border: #dee2e6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-dark {
+            --primary: #6c8eff;
+            --primary-light: #2a3f66;
+            --secondary: #a0aec0;
+            --success: #34d399;
+            --warning: #fbbf24;
+            --danger: #f87171;
+            --light: #2d3748;
+            --dark: #e2e8f0;
+            --background: #1a202c;
+            --card-bg: #2d3748;
+            --text: #e2e8f0;
+            --border: #4a5568;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-nature {
+            --primary: #38a169;
+            --primary-light: #c6f6d5;
+            --secondary: #68d391;
+            --success: #38a169;
+            --warning: #ecc94b;
+            --danger: #e53e3e;
+            --light: #f0fff4;
+            --dark: #2f855a;
+            --background: #f0fff4;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --border: #c6f6d5;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-medical {
+            --primary: #3182ce;
+            --primary-light: #ebf8ff;
+            --secondary: #90cdf4;
+            --success: #38a169;
+            --warning: #ecc94b;
+            --danger: #e53e3e;
+            --light: #ebf8ff;
+            --dark: #2c5282;
+            --background: #f7fafc;
+            --card-bg: #ffffff;
+            --text: #2d3748;
+            --border: #bee3f8;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            border-radius: 12px;
+            color: white;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background-color: var(--light);
+            color: var(--text);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 124, 255, 0.2);
+        }
+
+        .info-text {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            margin-top: 5px;
+            padding: 8px 12px;
+            background-color: var(--primary-light);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .btn:hover {
+            background-color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: var(--dark);
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .status.success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+
+        .status.warning {
+            background-color: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+            border-left: 4px solid var(--warning);
+        }
+
+        .status.error {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+
+        .logs-container {
+            grid-column: 1 / -1;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: rgba(74, 124, 255, 0.05);
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-ok {
+            background-color: rgba(40, 167, 69, 0.15);
+            color: var(--success);
+        }
+
+        .status-warning {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: var(--warning);
+        }
+
+        .status-danger {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: var(--danger);
+        }
+
+        .alert-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert-info {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .alert-warning {
+            background-color: rgba(255, 193, 7, 0.15);
+            color: var(--warning);
+            border-left: 4px solid var(--warning);
+        }
+
+        .alert-danger {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+
+        .recommendation {
+            background-color: var(--primary-light);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .recommendation h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .recommendation p {
+            margin-bottom: 5px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .insulin-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .insulin-card {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid var(--border);
+        }
+
+        .insulin-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .insulin-card p {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .close {
+            float: right;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .user-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .user-card {
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .user-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .user-card.active {
+            border: 2px solid var(--primary);
+            background-color: var(--primary-light);
+        }
+
+        .user-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .user-card p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .user-management {
+            margin-bottom: 30px;
+        }
+
+        .tab-container {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--secondary);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .user-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .prescription-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: var(--light);
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .countdown {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .appointment-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .appointment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .appointment-date {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .appointment-type {
+            color: var(--secondary);
+        }
+
+        .appointment-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .appointment-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--secondary);
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .appointment-actions button:hover {
+            color: var(--primary);
+        }
+
+        .timing-info {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--primary-light);
+        }
+
+        .timing-display {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .timing-card {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .timing-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .timing-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .timing-warning {
+            color: var(--danger);
+        }
+
+        .timing-ok {
+            color: var(--success);
+        }
+
+        .next-dose-info {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--warning);
+            border-left: 4px solid var(--warning);
+            color: var(--dark);
+        }
+
+        .dose-countdown {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin-top: 10px;
+        }
+
+        .theme-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-options {
+            position: absolute;
+            top: 60px;
+            right: 0;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: var(--shadow);
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .theme-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .theme-option:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-option.active {
+            border-color: var(--primary);
+        }
+
+        .theme-default {
+            background: linear-gradient(135deg, #4a7cff 0%, #3a5fd9 100%);
+        }
+
+        .theme-dark {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+        }
+
+        .theme-nature {
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+        }
+
+        .theme-medical {
+            background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+        }
+
+        .time-alert {
+            background-color: var(--warning);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid var(--warning);
+            color: var(--dark);
+            display: none;
+        }
+
+        .time-alert.error {
+            background-color: var(--danger);
+            border-left: 4px solid var(--danger);
+            color: white;
+        }
+
+        .time-alert.success {
+            background-color: var(--success);
+            border-left: 4px solid var(--success);
+            color: white;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quick-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .quick-action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+            background-color: var(--primary-light);
+        }
+
+        .quick-action-btn i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .quick-action-btn span {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .quick-actions {
+                justify-content: center;
+            }
+            
+            .theme-selector {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .theme-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body class="theme-default">
+    <div class="theme-selector">
+        <button class="theme-btn" id="themeToggle" aria-label="Change theme">
+            <i class="fas fa-palette"></i>
+        </button>
+        <div class="theme-options" id="themeOptions">
+            <div class="theme-option theme-default active" data-theme="default" title="Default theme"></div>
+            <div class="theme-option theme-dark" data-theme="dark" title="Dark theme"></div>
+            <div class="theme-option theme-nature" data-theme="nature" title="Nature theme"></div>
+            <div class="theme-option theme-medical" data-theme="medical" title="Medical theme"></div>
+        </div>
+    </div>
+
+    <header>
+        <h1><i class="fas fa-syringe"></i> Smart Insulin Tracker</h1>
+        <p class="subtitle">Multi-User Diabetes Management System</p>
+    </header>
+
+    <div class="time-alert" id="timeAlert">
+        <i class="fas fa-clock"></i>
+        <span id="timeAlertMessage">Time alert will appear here</span>
+    </div>
+
+    <div class="quick-actions">
+        <div class="quick-action-btn" id="quickLog">
+            <i class="fas fa-syringe"></i>
+            <span>Log Injection</span>
+        </div>
+        <div class="quick-action-btn" id="quickAppointment">
+            <i class="fas fa-calendar-plus"></i>
+            <span>Add Appointment</span>
+        </div>
+        <div class="quick-action-btn" id="quickUser">
+            <i class="fas fa-user-plus"></i>
+            <span>Add User</span>
+        </div>
+        <div class="quick-action-btn" id="quickSettings">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </div>
+    </div>
+
+    <div class="user-management">
+        <h2 class="card-title"><i class="fas fa-users"></i> User Management</h2>
+        
+        <div class="user-section" id="userList">
+            <!-- Users will be dynamically added here -->
+        </div>
+        
+        <button id="addUserBtn" class="btn"><i class="fas fa-user-plus"></i> Add New User</button>
+    </div>
+
+    <div class="tab-container">
+        <div class="tab active" data-tab="insulin"><i class="fas fa-syringe"></i> Insulin Tracking</div>
+        <div class="tab" data-tab="appointments"><i class="fas fa-calendar-check"></i> Appointments & Tests</div>
+        <div class="tab" data-tab="settings"><i class="fas fa-cog"></i> User Settings</div>
+    </div>
+
+    <div class="tab-content active" id="insulin-tab">
+        <div class="container">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-pen-to-square"></i> New Injection Log</h2>
+                
+                <div class="alert-box alert-info">
+                    <i class="fas fa-info-circle fa-2x"></i>
+                    <div>Track your insulin injections to prevent overdose and underdosage</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="insulinType">Insulin Type</label>
+                    <select id="insulinType">
+                        <option value="">-- Select Insulin Type --</option>
+                        <option value="rapid">Rapid-Acting</option>
+                        <option value="short">Short-Acting</option>
+                        <option value="intermediate">Intermediate-Acting</option>
+                        <option value="long">Long-Acting</option>
+                    </select>
+                    <div id="infoLabel" class="info-text">
+                        <i class="fas fa-clock"></i> Select an insulin type to see timing information
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="sugar">Current Blood Sugar (mg/dL)</label>
+                    <input type="number" id="sugar" placeholder="Enter current blood sugar level">
+                </div>
+                
+                <div class="form-group">
+                    <label for="prescribed">Prescribed Dosage (units)</label>
+                    <input type="number" id="prescribed" placeholder="Enter prescribed dosage" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="injected">Injected Dosage (units)</label>
+                    <input type="number" id="injected" placeholder="Enter actual injected dosage">
+                </div>
+                
+                <div id="statusLabel" class="status"></div>
+                
+                <div class="btn-group">
+                    <button id="logBtn" class="btn"><i class="fas fa-save"></i> Log Injection</button>
+                    <button id="resetPastLogs" class="btn btn-danger"><i class="fas fa-trash"></i> Reset My Logs</button>
+                </div>
+                
+                <div class="recommendation">
+                    <h4><i class="fas fa-lightbulb"></i> Recommendation</h4>
+                    <p>Based on your insulin type and blood sugar level, the recommended dosage will appear here after selection.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Insulin Information & Timing</h2>
+                
+                <div class="insulin-info">
+                    <div class="insulin-card">
+                        <h4><i class="fas fa-bolt"></i> Rapid-Acting</h4>
+                        <p><span class="highlight">Onset:</span> 15 minutes</p>
+                        <p><span class="highlight">Peak:</span> 1 hour</p>
+                        <p><span class="highlight">Duration:</span> 2-4 hours</p>
+                        <p><span class="highlight">Min Gap:</span> 2 hours</p>
+                    </div>
+                    
+                    <div class="insulin-card">
+                        <h4><i class="fas fa-running"></i> Short-Acting</h4>
+                        <p><span class="highlight">Onset:</span> 30 minutes</p>
+                        <p><span class="highlight">Peak:</span> 2-3 hours</p>
+                        <p><span class="highlight">Duration:</span> 3-6 hours</p>
+                        <p><span class="highlight">Min Gap:</span> 3 hours</p>
+                    </div>
+                    
+                    <div class="insulin-card">
+                        <h4><i class="fas fa-pause-circle"></i> Intermediate</h4>
+                        <p><span class="highlight">Onset:</span> 2-4 hours</p>
+                        <p><span class="highlight">Peak:</span> 4-12 hours</p>
+                        <p><span class="highlight">Duration:</span> 12-18 hours</p>
+                        <p><span class="highlight">Min Gap:</span> 6 hours</p>
+                    </div>
+                    
+                    <div class="insulin-card">
+                        <h4><i class="fas fa-infinity"></i> Long-Acting</h4>
+                        <p><span class="highlight">Onset:</span> Several hours</p>
+                        <p><span class="highlight">Peak:</span> Minimal peak</p>
+                        <p><span class="highlight">Duration:</span> 24+ hours</p>
+                        <p><span class="highlight">Min Gap:</span> 12 hours</p>
+                    </div>
+                </div>
+                
+                <div class="timing-info">
+                    <h3><i class="fas fa-clock"></i> Dose Timing Information</h3>
+                    <div class="timing-display" id="timingDisplay">
+                        <div class="timing-card">
+                            <h4>Last Dose</h4>
+                            <div id="lastDoseTime">Not recorded</div>
+                        </div>
+                        <div class="timing-card">
+                            <h4>Next Allowed</h4>
+                            <div id="nextDoseTime">Select insulin type</div>
+                        </div>
+                        <div class="timing-card">
+                            <h4>Status</h4>
+                            <div id="doseStatus">No data</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="next-dose-info">
+                    <h4><i class="fas fa-hourglass-half"></i> Next Dose Countdown</h4>
+                    <div class="dose-countdown" id="doseCountdown">--:--:--</div>
+                    <p>Time until next allowed dose of selected insulin type</p>
+                </div>
+            </div>
+            
+            <div class="card logs-container">
+                <h2 class="card-title"><i class="fas fa-history"></i> Injection History</h2>
+                
+                <div class="table-responsive">
+                    <table id="logTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Insulin Type</th>
+                                <th>Blood Sugar</th>
+                                <th>Prescribed</th>
+                                <th>Injected</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="6" style="text-align: center;">No injection logs yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="appointments-tab">
+        <div class="container">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-calendar-plus"></i> Add New Appointment/Test</h2>
+                
+                <div class="form-group">
+                    <label for="appointmentType">Type</label>
+                    <select id="appointmentType">
+                        <option value="doctor">Doctor Appointment</option>
+                        <option value="blood_test">Blood Test</option>
+                        <option value="eye_exam">Eye Exam</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="appointmentDate">Date</label>
+                    <input type="date" id="appointmentDate">
+                </div>
+                
+                <div class="form-group">
+                    <label for="appointmentTime">Time</label>
+                    <input type="time" id="appointmentTime">
+                </div>
+                
+                <div class="form-group">
+                    <label for="appointmentNotes">Notes</label>
+                    <input type="text" id="appointmentNotes" placeholder="Additional details">
+                </div>
+                
+                <button id="addAppointmentBtn" class="btn"><i class="fas fa-plus"></i> Add Appointment</button>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-calendar-days"></i> Upcoming Appointments & Tests</h2>
+                
+                <div id="appointmentsList">
+                    <p class="info-text">No upcoming appointments or tests</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="settings-tab">
+        <div class="container">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-user-cog"></i> User Settings</h2>
+                
+                <div class="form-group">
+                    <label for="userName">User Name</label>
+                    <input type="text" id="userName" placeholder="Enter user name">
+                </div>
+                
+                <h3>Default Insulin Prescriptions</h3>
+                
+                <div class="form-group">
+                    <label for="rapidDose">Rapid-Acting (units)</label>
+                    <input type="number" id="rapidDose" placeholder="Default dose for rapid-acting insulin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="shortDose">Short-Acting (units)</label>
+                    <input type="number" id="shortDose" placeholder="Default dose for short-acting insulin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="intermediateDose">Intermediate-Acting (units)</label>
+                    <input type="number" id="intermediateDose" placeholder="Default dose for intermediate-acting insulin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="longDose">Long-Acting (units)</label>
+                    <input type="number" id="longDose" placeholder="Default dose for long-acting insulin">
+                </div>
+                
+                <div class="btn-group">
+                    <button id="saveSettingsBtn" class="btn btn-success"><i class="fas fa-save"></i> Save Settings</button>
+                    <button id="deleteUserBtn" class="btn btn-danger"><i class="fas fa-user-times"></i> Delete This User</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-info-circle"></i> Current Prescriptions</h2>
+                
+                <div id="currentPrescriptions">
+                    <p class="info-text">No prescriptions set yet</p>
+                </div>
+                
+                <div class="alert-box alert-info">
+                    <i class="fas fa-info-circle fa-2x"></i>
+                    <div>These are your default insulin prescriptions. They will be automatically filled in when you select an insulin type.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Smart Insulin Tracker - Helping you manage diabetes safely and effectively</p>
+        <p>Disclaimer: This tool is for informational purposes only. Always follow your healthcare provider's advice.</p>
+    </div>
+
+    <div id="tooSoonModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-exclamation-triangle"></i> Too Soon for Next Dose</h2>
+            <p id="modalMessage"></p>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button id="understandBtn" class="btn">I Understand</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="doseErrorModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-exclamation-circle"></i> Dosage Error</h2>
+            <p id="doseErrorMessage"></p>
+            <div class="btn-group" style="margin-top: 20px;">
+                <button id="doseErrorBtn" class="btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Insulin rules with timing information
+        const INSULIN_RULES = {
+            rapid: { 
+                min_gap: 120, 
+                max_gap: 240, 
+                sensitivity: 1.0, 
+                name: "Rapid-Acting",
+                onset: "15 min",
+                peak: "1 hour",
+                duration: "2-4 hours"
+            },
+            short: { 
+                min_gap: 180, 
+                max_gap: 360, 
+                sensitivity: 0.9, 
+                name: "Short-Acting",
+                onset: "30 min",
+                peak: "2-3 hours",
+                duration: "3-6 hours"
+            },
+            intermediate: { 
+                min_gap: 360, 
+                max_gap: 720, 
+                sensitivity: 0.8, 
+                name: "Intermediate-Acting",
+                onset: "2-4 hours",
+                peak: "4-12 hours",
+                duration: "12-18 hours"
+            },
+            long: { 
+                min_gap: 720, 
+                max_gap: 1440, 
+                sensitivity: 0.7, 
+                name: "Long-Acting",
+                onset: "Several hours",
+                peak: "Minimal peak",
+                duration: "24+ hours"
+            }
+        };
+
+        // Initialize users from localStorage or create default
+        let users = JSON.parse(localStorage.getItem('insulinUsers')) || [];
+        let currentUser = null;
+        let lastPopup = {};
+        let countdownInterval = null;
+        let alertInterval = null;
+        let currentTheme = localStorage.getItem('insulinTheme') || 'default';
+
+        // DOM elements
+        const insulinSelect = document.getElementById('insulinType');
+        const infoLabel = document.getElementById('infoLabel');
+        const statusLabel = document.getElementById('statusLabel');
+        const logTableBody = document.querySelector('#logTable tbody');
+        const recommendationDiv = document.querySelector('.recommendation');
+        const tooSoonModal = document.getElementById('tooSoonModal');
+        const modalMessage = document.getElementById('modalMessage');
+        const doseErrorModal = document.getElementById('doseErrorModal');
+        const doseErrorMessage = document.getElementById('doseErrorMessage');
+        const lastDoseTime = document.getElementById('lastDoseTime');
+        const nextDoseTime = document.getElementById('nextDoseTime');
+        const doseStatus = document.getElementById('doseStatus');
+        const doseCountdown = document.getElementById('doseCountdown');
+        const userList = document.getElementById('userList');
+        const userNameInput = document.getElementById('userName');
+        const rapidDoseInput = document.getElementById('rapidDose');
+        const shortDoseInput = document.getElementById('shortDose');
+        const intermediateDoseInput = document.getElementById('intermediateDose');
+        const longDoseInput = document.getElementById('longDose');
+        const prescribedInput = document.getElementById('prescribed');
+        const currentPrescriptionsDiv = document.getElementById('currentPrescriptions');
+        const appointmentsList = document.getElementById('appointmentsList');
+        const timeAlert = document.getElementById('timeAlert');
+        const timeAlertMessage = document.getElementById('timeAlertMessage');
+        const themeToggle = document.getElementById('themeToggle');
+        const themeOptions = document.getElementById('themeOptions');
+        const quickLog = document.getElementById('quickLog');
+        const quickAppointment = document.getElementById('quickAppointment');
+        const quickUser = document.getElementById('quickUser');
+        const quickSettings = document.getElementById('quickSettings');
+
+        // Initialize the application
+        function initApp() {
+            // Apply saved theme
+            applyTheme(currentTheme);
+            
+            // If no users exist, create a default user
+            if (users.length === 0) {
+                createNewUser("Default User");
+            }
+            
+            // Load the first user by default
+            switchUser(users[0].id);
+            
+            // Render user list
+            renderUserList();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Start the countdown timer
+            startCountdown();
+            
+            // Start the alert checker
+            startAlertChecker();
+        }
+
+        // Apply theme to the application
+        function applyTheme(theme) {
+            document.body.className = `theme-${theme}`;
+            currentTheme = theme;
+            localStorage.setItem('insulinTheme', theme);
+            
+            // Update active theme indicator
+            document.querySelectorAll('.theme-option').forEach(option => {
+                if (option.dataset.theme === theme) {
+                    option.classList.add('active');
+                } else {
+                    option.classList.remove('active');
+                }
+            });
+        }
+
+        // Create a new user with default prescriptions
+        function createNewUser(name) {
+            const newUser = {
+                id: Date.now().toString(),
+                name: name,
+                prescriptions: {
+                    rapid: 5,
+                    short: 6,
+                    intermediate: 10,
+                    long: 15
+                },
+                logs: [],
+                appointments: []
+            };
+            
+            users.push(newUser);
+            saveUsers();
+            return newUser;
+        }
+
+        // Switch to a different user
+        function switchUser(userId) {
+            currentUser = users.find(user => user.id === userId);
+            if (!currentUser) return;
+            
+            // Update UI with user's data
+            renderLogs();
+            updatePrescriptionFields();
+            renderCurrentPrescriptions();
+            renderAppointments();
+            updateTimingInfo();
+            
+            // Update user list to show active user
+            renderUserList();
+        }
+
+        // Save users to localStorage
+        function saveUsers() {
+            localStorage.setItem('insulinUsers', JSON.stringify(users));
+        }
+
+        // Render the list of users
+        function renderUserList() {
+            userList.innerHTML = '';
+            
+            users.forEach(user => {
+                const userCard = document.createElement('div');
+                userCard.className = `user-card ${user.id === currentUser.id ? 'active' : ''}`;
+                userCard.innerHTML = `
+                    <h3>${user.name}</h3>
+                    <p>Rapid: ${user.prescriptions.rapid} units</p>
+                    <p>Short: ${user.prescriptions.short} units</p>
+                    <p>Intermediate: ${user.prescriptions.intermediate} units</p>
+                    <p>Long: ${user.prescriptions.long} units</p>
+                    <div class="btn-group">
+                        <button class="btn switch-user" data-id="${user.id}">Switch</button>
+                    </div>
+                `;
+                userList.appendChild(userCard);
+            });
+            
+            // Add event listeners to switch user buttons
+            document.querySelectorAll('.switch-user').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    switchUser(e.target.dataset.id);
+                });
+            });
+        }
+
+        // Update prescription form fields with current user's data
+        function updatePrescriptionFields() {
+            if (!currentUser) return;
+            
+            userNameInput.value = currentUser.name;
+            rapidDoseInput.value = currentUser.prescriptions.rapid;
+            shortDoseInput.value = currentUser.prescriptions.short;
+            intermediateDoseInput.value = currentUser.prescriptions.intermediate;
+            longDoseInput.value = currentUser.prescriptions.long;
+        }
+
+        // Render current prescriptions
+        function renderCurrentPrescriptions() {
+            if (!currentUser) return;
+            
+            currentPrescriptionsDiv.innerHTML = '';
+            
+            for (const [type, dose] of Object.entries(currentUser.prescriptions)) {
+                const prescriptionItem = document.createElement('div');
+                prescriptionItem.className = 'prescription-item';
+                prescriptionItem.innerHTML = `
+                    <div>
+                        <strong>${INSULIN_RULES[type].name}</strong>
+                    </div>
+                    <div>
+                        ${dose} units
+                    </div>
+                `;
+                currentPrescriptionsDiv.appendChild(prescriptionItem);
+            }
+        }
+
+        // Render appointments
+        function renderAppointments() {
+            appointmentsList.innerHTML = '';
+            
+            if (!currentUser.appointments || currentUser.appointments.length === 0) {
+                appointmentsList.innerHTML = '<p class="info-text">No upcoming appointments or tests</p>';
+                return;
+            }
+            
+            // Sort appointments by date
+            const sortedAppointments = [...currentUser.appointments].sort((a, b) => new Date(a.date) - new Date(b.date));
+            
+            sortedAppointments.forEach((appt, index) => {
+                const apptItem = document.createElement('div');
+                apptItem.className = 'appointment-item';
+                
+                const apptDate = new Date(appt.date);
+                const now = new Date();
+                const daysUntil = Math.ceil((apptDate - now) / (1000 * 60 * 60 * 24));
+                
+                let daysText = '';
+                if (daysUntil === 0) daysText = '<span style="color: var(--danger);">Today</span>';
+                else if (daysUntil === 1) daysText = '<span style="color: var(--warning);">Tomorrow</span>';
+                else if (daysUntil > 1) daysText = `In ${daysUntil} days`;
+                else daysText = '<span style="color: var(--secondary);">Past</span>';
+                
+                apptItem.innerHTML = `
+                    <div>
+                        <div class="appointment-date">${apptDate.toLocaleDateString()} at ${appt.time}</div>
+                        <div class="appointment-type">${appt.type} - ${appt.notes || 'No notes'}</div>
+                        <div class="countdown">${daysText}</div>
+                    </div>
+                    <div class="appointment-actions">
+                        <button class="delete-appt" data-index="${index}"><i class="fas fa-trash"></i></button>
+                    </div>
+                `;
+                
+                appointmentsList.appendChild(apptItem);
+            });
+            
+            // Add event listeners for delete buttons
+            document.querySelectorAll('.delete-appt').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = e.target.closest('.delete-appt').dataset.index;
+                    currentUser.appointments.splice(index, 1);
+                    saveUsers();
+                    renderAppointments();
+                });
+            });
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Quick actions
+            quickLog.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="insulin"]').classList.add('active');
+                document.getElementById('insulin-tab').classList.add('active');
+            });
+            
+            quickAppointment.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="appointments"]').classList.add('active');
+                document.getElementById('appointments-tab').classList.add('active');
+            });
+            
+            quickUser.addEventListener('click', () => {
+                document.getElementById('addUserBtn').click();
+            });
+            
+            quickSettings.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                document.querySelector('[data-tab="settings"]').classList.add('active');
+                document.getElementById('settings-tab').classList.add('active');
+            });
+            
+            // Theme toggle
+            themeToggle.addEventListener('click', () => {
+                themeOptions.style.display = themeOptions.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Theme selection
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    applyTheme(option.dataset.theme);
+                    themeOptions.style.display = 'none';
+                });
+            });
+            
+            // Tab functionality
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(`${tab.dataset.tab}-tab`).classList.add('active');
+                });
+            });
+            
+            // Modal functionality
+            document.querySelectorAll('.close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', () => {
+                    tooSoonModal.style.display = 'none';
+                    doseErrorModal.style.display = 'none';
+                });
+            });
+            
+            document.getElementById('understandBtn').addEventListener('click', () => {
+                tooSoonModal.style.display = 'none';
+            });
+            
+            document.getElementById('doseErrorBtn').addEventListener('click', () => {
+                doseErrorModal.style.display = 'none';
+            });
+            
+            // Insulin type change
+            insulinSelect.addEventListener('change', updateInfo);
+            
+            // Blood sugar input
+            document.getElementById('sugar').addEventListener('input', function() {
+                if (insulinSelect.value) {
+                    updateInfo();
+                }
+            });
+            
+            // Log injection button
+            document.getElementById('logBtn').addEventListener('click', logInjection);
+            
+            // Reset logs button
+            document.getElementById('resetPastLogs').addEventListener('click', function() {
+                if (!currentUser.logs.length) {
+                    showStatus("No logs to reset!", 'warning');
+                    return; 
+                }
+                
+                if (confirm("Are you sure you want to delete all your logs? This cannot be undone.")) {
+                    currentUser.logs = [];
+                    saveUsers();
+                    lastPopup = {};
+                    renderLogs();
+                    updateTimingInfo();
+                    showStatus("All your logs have been cleared.", 'success');
+                }
+            });
+            
+            // Save settings button
+            document.getElementById('saveSettingsBtn').addEventListener('click', saveUserSettings);
+            
+            // Delete user button
+            document.getElementById('deleteUserBtn').addEventListener('click', deleteCurrentUser);
+            
+            // Add user button
+            document.getElementById('addUserBtn').addEventListener('click', function() {
+                const userName = prompt("Enter name for new user:");
+                if (userName && userName.trim() !== '') {
+                    const newUser = createNewUser(userName);
+                    switchUser(newUser.id);
+                    renderUserList();
+                }
+            });
+            
+            // Add appointment button
+            document.getElementById('addAppointmentBtn').addEventListener('click', function() {
+                const type = document.getElementById('appointmentType').value;
+                const date = document.getElementById('appointmentDate').value;
+                const time = document.getElementById('appointmentTime').value;
+                const notes = document.getElementById('appointmentNotes').value;
+                
+                if (!date || !time) {
+                    alert("Please select both date and time for the appointment.");
+                    return;
+                }
+                
+                if (!currentUser.appointments) {
+                    currentUser.appointments = [];
+                }
+                
+                currentUser.appointments.push({
+                    type,
+                    date,
+                    time,
+                    notes
+                });
+                
+                saveUsers();
+                renderAppointments();
+                
+                // Clear form
+                document.getElementById('appointmentDate').value = '';
+                document.getElementById('appointmentTime').value = '';
+                document.getElementById('appointmentNotes').value = '';
+            });
+        }
+
+        // Update information based on selected insulin type
+        function updateInfo() {
+            const type = insulinSelect.value;
+            if (!type) { 
+                infoLabel.innerHTML = '<i class="fas fa-clock"></i> Select an insulin type to see timing information';
+                recommendationDiv.innerHTML = `
+                    <h4><i class="fas fa-lightbulb"></i> Recommendation</h4>
+                    <p>Based on your insulin type and blood sugar level, the recommended dosage will appear here after selection.</p>
+                `;
+                prescribedInput.value = '';
+                return; 
+            }
+            
+            const rule = INSULIN_RULES[type];
+            infoLabel.innerHTML = `<i class="fas fa-clock"></i> Minimum gap: ${rule.min_gap/60} hours | Maximum gap: ${rule.max_gap/60} hours`;
+            
+            // Set prescribed dose from user's prescriptions
+            prescribedInput.value = currentUser.prescriptions[type];
+            
+            // Update timing information
+            updateTimingInfo();
+            
+            // Update recommendation based on current sugar if available
+            const sugarInput = document.getElementById('sugar');
+            if (sugarInput.value) {
+                const sugar = parseFloat(sugarInput.value);
+                const recommended = recommendedDose(type, sugar);
+                recommendationDiv.innerHTML = `
+                    <h4><i class="fas fa-lightbulb"></i> Recommendation</h4>
+                    <p>For your current blood sugar of <span class="highlight">${sugar} mg/dL</span>, the recommended dosage is <span class="highlight>${recommended.toFixed(1)} units</span>.</p>
+                    <p>Your prescribed dosage is <span class="highlight">${currentUser.prescriptions[type]} units</span>.</p>
+                    <p>Always follow your prescribed dosage unless advised otherwise by your healthcare provider.</p>
+                `;
+            }
+        }
+
+        // Calculate recommended dose based on sugar level
+        function recommendedDose(type, sugar) {
+            const base = 5;
+            const sensitivity = INSULIN_RULES[type].sensitivity;
+            return base + sensitivity * (sugar - 100)/10;
+        }
+
+        // Get the last injection time for a specific insulin type
+        function getLastInjection(type) {
+            if (!currentUser.logs) return null;
+            
+            for (let i = currentUser.logs.length - 1; i >= 0; i--) {
+                const log = currentUser.logs[i];
+                if (log && log.type === type && log.time !== "not injected") {
+                    try {
+                        // Parse the stored time string correctly
+                        return new Date(log.time);
+                    } catch (e) {
+                        console.error("Error parsing date:", e);
+                        return null;
+                    }
+                }
+            }
+            return null;
+        }
+
+        // Calculate next allowed time for a dose
+        function nextAllowedTime(lastTime, type) { 
+            return new Date(lastTime.getTime() + INSULIN_RULES[type].min_gap*60000); 
+        }
+
+        // Calculate maximum allowed time for a dose
+        function maxAllowedTime(lastTime, type) { 
+            return new Date(lastTime.getTime() + INSULIN_RULES[type].max_gap*60000); 
+        }
+
+        // Update timing information display
+        function updateTimingInfo() {
+            const type = insulinSelect.value;
+            if (!type) {
+                lastDoseTime.textContent = "Not recorded";
+                nextDoseTime.textContent = "Select insulin type";
+                doseStatus.textContent = "No data";
+                doseStatus.className = "";
+                return;
+            }
+            
+            const lastTime = getLastInjection(type);
+            const now = new Date();
+            
+            if (!lastTime) {
+                lastDoseTime.textContent = "Not recorded";
+                nextDoseTime.textContent = "Now";
+                doseStatus.textContent = "Ready for dose";
+                doseStatus.className = "timing-ok";
+                return;
+            }
+            
+            // Format last dose time
+            lastDoseTime.textContent = lastTime.toLocaleString();
+            
+            // Calculate next allowed time
+            const nextTime = nextAllowedTime(lastTime, type);
+            nextDoseTime.textContent = nextTime.toLocaleTimeString();
+            
+            // Update status
+            if (now < nextTime) {
+                doseStatus.textContent = "Too soon";
+                doseStatus.className = "timing-warning";
+            } else {
+                doseStatus.textContent = "Ready for dose";
+                doseStatus.className = "timing-ok";
+            }
+        }
+
+        // Start countdown timer
+        function startCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            
+            countdownInterval = setInterval(() => {
+                const type = insulinSelect.value;
+                if (!type) {
+                    doseCountdown.textContent = "--:--:--";
+                    return;
+                }
+                
+                const lastTime = getLastInjection(type);
+                if (!lastTime) {
+                    doseCountdown.textContent = "00:00:00";
+                    return;
+                }
+                
+                const nextTime = nextAllowedTime(lastTime, type);
+                const now = new Date();
+                
+                if (now >= nextTime) {
+                    doseCountdown.textContent = "00:00:00";
+                    return;
+                }
+                
+                // Calculate time difference
+                const diff = nextTime - now;
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                // Format countdown
+                doseCountdown.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+            }, 1000);
+        }
+
+        // Start alert checker
+        function startAlertChecker() {
+            if (alertInterval) {
+                clearInterval(alertInterval);
+            }
+            
+            alertInterval = setInterval(() => {
+                checkAllInsulinAlerts();
+            }, 30000); // Check every 30 seconds
+            
+            // Check immediately on load
+            checkAllInsulinAlerts();
+        }
+
+        // Check alerts for all insulin types
+        function checkAllInsulinAlerts() {
+            let hasAlert = false;
+            let alertMessage = "";
+            let alertType = "warning";
+            
+            for (const type in INSULIN_RULES) {
+                const lastTime = getLastInjection(type);
+                if (!lastTime) continue;
+                
+                const now = new Date();
+                const nextTime = nextAllowedTime(lastTime, type);
+                const maxTime = maxAllowedTime(lastTime, type);
+                
+                if (now < nextTime) {
+                    // Too soon for next dose
+                    const timeDiff = Math.ceil((nextTime - now) / 60000); // minutes until next dose
+                    
+                    let timeText = '';
+                    if (timeDiff < 60) {
+                        timeText = `${timeDiff} minutes`;
+                    } else {
+                        const hours = Math.floor(timeDiff / 60);
+                        const minutes = timeDiff % 60;
+                        timeText = `${hours} hours and ${minutes} minutes`;
+                    }
+                    
+                    alertMessage = `Too soon for ${INSULIN_RULES[type].name}. Wait ${timeText}.`;
+                    alertType = "warning";
+                    hasAlert = true;
+                    break;
+                } else if (now > maxTime) {
+                    // Past due for next dose
+                    alertMessage = `${INSULIN_RULES[type].name} injection is PAST DUE!`;
+                    alertType = "error";
+                    hasAlert = true;
+                    break;
+                } else if ((maxTime - now) < 3600000) { // Less than 1 hour until max time
+                    // Due soon
+                    const timeDiff = Math.ceil((maxTime - now) / 60000); // minutes until max time
+                    
+                    let timeText = '';
+                    if (timeDiff < 60) {
+                        timeText = `${timeDiff} minutes`;
+                    } else {
+                        const hours = Math.floor(timeDiff / 60);
+                        const minutes = timeDiff % 60;
+                        timeText = `${hours} hours and ${minutes} minutes`;
+                    }
+                    
+                    alertMessage = `${INSULIN_RULES[type].name} injection due in ${timeText}.`;
+                    alertType = "warning";
+                    hasAlert = true;
+                    break;
+                }
+            }
+            
+            // Show or hide alert
+            if (hasAlert) {
+                timeAlertMessage.textContent = alertMessage;
+                timeAlert.className = `time-alert ${alertType}`;
+                timeAlert.style.display = 'flex';
+            } else {
+                timeAlert.style.display = 'none';
+            }
+        }
+
+        // Render logs for the current user
+        function renderLogs() {
+            logTableBody.innerHTML = '';
+            
+            if (!currentUser.logs || currentUser.logs.length === 0) {
+                logTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center;">No injection logs yet</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // Sort logs by time, newest first
+            const sortedLogs = [...currentUser.logs].sort((a, b) => {
+                if (a.time === "not injected") return 1;
+                if (b.time === "not injected") return -1;
+                
+                try {
+                    // Parse the time strings for proper sorting
+                    const timeA = new Date(a.time);
+                    const timeB = new Date(b.time);
+                    return timeB - timeA;
+                } catch (e) {
+                    return 0;
+                }
+            });
+            
+            sortedLogs.forEach(log => {
+                const tr = document.createElement('tr');
+                
+                let statusClass = 'status-ok';
+                if (log.status && log.status.includes('under')) statusClass = 'status-warning';
+                if (log.status === 'missed') statusClass = 'status-danger';
+                
+                tr.innerHTML = `
+                    <td>${log.time}</td>
+                    <td>${INSULIN_RULES[log.type]?.name || log.type}</td>
+                    <td>${log.sugar}</td>
+                    <td>${log.prescribed}</td>
+                    <td>${log.injected}</td>
+                    <td><span class="status-badge ${statusClass}">${log.status || 'ok'}</span></td>
+                `;
+                logTableBody.appendChild(tr);
+            });
+        }
+
+        // Show status message
+        function showStatus(message, type = 'success') {
+            statusLabel.textContent = message;
+            statusLabel.className = 'status ' + type;
+        }
+
+        // Log a new injection
+        function logInjection() {
+            const type = insulinSelect.value;
+            const sugar = parseFloat(document.getElementById('sugar').value);
+            const prescribed = parseFloat(document.getElementById('prescribed').value);
+            const injected = parseFloat(document.getElementById('injected').value);
+
+            if (!type) { 
+                showStatus("Please select insulin type!", 'error');
+                return; 
+            }
+            
+            if (isNaN(sugar) || isNaN(prescribed) || isNaN(injected)) {
+                showStatus("Please fill all fields with valid numbers!", 'error');
+                return;
+            }
+
+            // Check for underdose or overdose
+            if (injected < prescribed) {
+                doseErrorMessage.innerHTML = `
+                    <p>You are attempting to log an underdose.</p>
+                    <p>Prescribed: <strong>${prescribed} units</strong></p>
+                    <p>Injected: <strong>${injected} units</strong></p>
+                    <p>Please inject the prescribed amount or consult your doctor.</p>
+                `;
+                doseErrorModal.style.display = 'flex';
+                return;
+            } else if (injected > prescribed) {
+                doseErrorMessage.innerHTML = `
+                    <p>You are attempting to log an overdose.</p>
+                    <p>Prescribed: <strong>${prescribed} units</strong></p>
+                    <p>Injected: <strong>${injected} units</strong></p>
+                    <p>Please do not exceed your prescribed dosage.</p>
+                `;
+                doseErrorModal.style.display = 'flex';
+                return;
+            }
+
+            const now = new Date();
+            const lastTime = getLastInjection(type);
+            
+            if (lastTime && now < nextAllowedTime(lastTime, type)) {
+                const nextTime = nextAllowedTime(lastTime, type);
+                const timeDiff = Math.ceil((nextTime - now) / 60000); // minutes until next dose
+                
+                let timeText = '';
+                if (timeDiff < 60) {
+                    timeText = `${timeDiff} minutes`;
+                } else {
+                    const hours = Math.floor(timeDiff / 60);
+                    const minutes = timeDiff % 60;
+                    timeText = `${hours} hours and ${minutes} minutes`;
+                }
+                
+                modalMessage.innerHTML = `
+                    <p>You took your last ${INSULIN_RULES[type].name} insulin dose too recently.</p>
+                    <p>Please wait <strong>${timeText}</strong> before taking your next dose.</p>
+                    <p>Next dose allowed after: <strong>${nextTime.toLocaleTimeString()}</strong></p>
+                `;
+                
+                tooSoonModal.style.display = 'flex';
+                showStatus(`Too soon for next ${INSULIN_RULES[type].name} dose!`, 'error');
+                return;
+            }
+
+            const recommended = recommendedDose(type, sugar);
+            let status = 'ok';
+
+            // Additional dose checks
+            if (injected < recommended) {
+                status = 'below recommended';
+            }
+
+            if (!currentUser.logs) {
+                currentUser.logs = [];
+            }
+            
+            currentUser.logs.push({
+                type, 
+                sugar, 
+                prescribed, 
+                injected, 
+                time: now.toLocaleString(), 
+                status
+            });
+            
+            saveUsers();
+            showStatus(`${INSULIN_RULES[type].name} injection logged successfully!`, 'success');
+            renderLogs();
+            updateTimingInfo();
+            checkAllInsulinAlerts();
+            
+            // Clear form
+            document.getElementById('sugar').value = '';
+            document.getElementById('injected').value = '';
+        }
+
+        // Save user settings
+        function saveUserSettings() {
+            if (!currentUser) return;
+            
+            const userName = userNameInput.value.trim();
+            if (!userName) {
+                alert("Please enter a user name.");
+                return;
+            }
+            
+            currentUser.name = userName;
+            currentUser.prescriptions = {
+                rapid: parseInt(rapidDoseInput.value) || 5,
+                short: parseInt(shortDoseInput.value) || 6,
+                intermediate: parseInt(intermediateDoseInput.value) || 10,
+                long: parseInt(longDoseInput.value) || 15
+            };
+            
+            saveUsers();
+            renderUserList();
+            renderCurrentPrescriptions();
+            showStatus("User settings saved successfully!", 'success');
+        }
+
+        // Delete current user
+        function deleteCurrentUser() {
+            if (!currentUser) return;
+            
+            if (users.length <= 1) {
+                alert("You cannot delete the only user.");
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete user "${currentUser.name}"? This cannot be undone.`)) {
+                const index = users.findIndex(user => user.id === currentUser.id);
+                users.splice(index, 1);
+                saveUsers();
+                
+                // Switch to the first user
+                switchUser(users[0].id);
+                renderUserList();
+            }
+        }
+
+        // Initialize the application
+        initApp();
+    </script>
+</body>
+</html>
